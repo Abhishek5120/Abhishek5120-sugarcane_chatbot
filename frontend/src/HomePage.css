@@ -1,0 +1,425 @@
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;600;700&display=swap');
+
+/* ─── Root Variables ─── */
+:root {
+  --green-dark:  #1B4332;
+  --green-mid:   #2D6A4F;
+  --green-main:  #40916C;
+  --green-light: #74C69D;
+  --green-pale:  #D8F3DC;
+  --cream:       #FFFBF0;
+  --gold:        #E9C46A;
+  --gold-dark:   #C77D25;
+  --text-dark:   #1A1A1A;
+  --text-mid:    #4A4A4A;
+  --text-light:  #7A7A7A;
+  --white:       #FFFFFF;
+  --radius-lg:   16px;
+  --radius-md:   10px;
+  --shadow-card: 0 4px 24px rgba(27,67,50,0.10);
+  --shadow-hover: 0 8px 40px rgba(27,67,50,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+}
+
+/* ─── Navbar ─── */
+.hp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background: rgba(27, 67, 50, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+}
+.hp-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+.hp-nav-icon { font-size: 1.5rem; }
+.hp-nav-links {
+  display: flex;
+  gap: 28px;
+}
+.hp-nav-links a {
+  color: var(--green-pale);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.hp-nav-links a:hover { color: var(--gold); }
+
+/* ─── Hero ─── */
+.hp-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--green-dark);
+}
+.hp-hero-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.hp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(27,67,50,0.92) 0%,
+    rgba(27,67,50,0.70) 50%,
+    rgba(27,67,50,0.30) 100%
+  );
+}
+
+/* Animated sugarcane stalks */
+.hp-cane-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 0;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+}
+.hp-cane-stalk {
+  position: relative;
+  width: 18px;
+  height: 85vh;
+  animation: sway 4s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+.hp-cane-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(180deg, #52b788 0%, #40916c 40%, #2d6a4f 100%);
+  border-radius: 7px;
+  box-shadow: inset -3px 0 6px rgba(0,0,0,0.15), inset 2px 0 4px rgba(255,255,255,0.1);
+}
+.hp-cane-body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 4px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 38px,
+    rgba(255,255,255,0.12) 38px,
+    rgba(255,255,255,0.12) 42px
+  );
+  border-radius: 2px;
+}
+.hp-cane-leaf {
+  position: absolute;
+  width: 36px;
+  height: 10px;
+  background: linear-gradient(90deg, #52b788, #74c69d);
+  border-radius: 0 50% 50% 0;
+  transform-origin: left center;
+  animation: leafSway 3.5s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  0%   { transform: rotate(-2deg); }
+  100% { transform: rotate(2.5deg); }
+}
+@keyframes leafSway {
+  0%   { transform: rotate(-25deg) scaleX(1); }
+  100% { transform: rotate(-40deg) scaleX(1.05); }
+}
+
+/* Hero Content */
+.hp-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  padding: 0 48px;
+}
+.hp-hero-badge {
+  display: inline-block;
+  background: rgba(116,198,157,0.2);
+  border: 1px solid var(--green-light);
+  color: var(--green-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.hp-hero-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+.hp-hero-accent {
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(233,196,106,0.35);
+}
+.hp-hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+.hp-hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ─── Buttons ─── */
+.hp-btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--green-dark);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(233,196,106,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+.hp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(233,196,106,0.5);
+}
+.hp-btn-primary.large {
+  padding: 16px 36px;
+  font-size: 1.05rem;
+}
+.hp-btn-ghost {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.45);
+  color: var(--white);
+  padding: 13px 26px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+.hp-btn-ghost:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ─── Stats ─── */
+.hp-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: var(--white);
+  box-shadow: 0 4px 32px rgba(27,67,50,0.08);
+}
+.hp-stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+  border-right: 1px solid var(--green-pale);
+  transition: background 0.2s;
+}
+.hp-stat-card:last-child { border-right: none; }
+.hp-stat-card:hover { background: var(--green-pale); }
+.hp-stat-icon { font-size: 2rem; margin-bottom: 8px; }
+.hp-stat-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--green-mid);
+  line-height: 1;
+}
+.hp-stat-label {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ─── Sections ─── */
+.hp-section {
+  padding: 80px 40px;
+  background: var(--cream);
+}
+.hp-section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.hp-section-header h2 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2rem;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+.hp-section-header p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+.hp-section-header.light h2 { color: var(--white); }
+.hp-section-header.light p  { color: rgba(255,255,255,0.65); }
+
+/* Tips Grid */
+.hp-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hp-tip-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid transparent;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.hp-tip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--green-light);
+}
+.hp-tip-icon {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+.hp-tip-body h3 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.05rem;
+  color: var(--green-dark);
+  margin-bottom: 2px;
+}
+.hp-tip-en {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--green-main);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+.hp-tip-body p {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ─── Benefits ─── */
+.hp-benefits-section {
+  padding: 80px 40px;
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+}
+.hp-benefits-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hp-benefit-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  backdrop-filter: blur(6px);
+  cursor: default;
+  transition: background 0.2s, transform 0.2s;
+}
+.hp-benefit-pill:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+.hp-benefit-pill span:first-child { font-size: 1.5rem; }
+
+/* ─── CTA Banner ─── */
+.hp-cta-banner {
+  background: var(--green-pale);
+  padding: 70px 40px;
+  text-align: center;
+}
+.hp-cta-inner h2 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2rem;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+.hp-cta-inner p {
+  color: var(--text-mid);
+  font-size: 1rem;
+  margin-bottom: 28px;
+}
+
+/* ─── Footer ─── */
+.hp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.82rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 700px) {
+  .hp-nav { padding: 12px 20px; }
+  .hp-nav-links { display: none; }
+  .hp-hero-content { padding: 0 24px; }
+  .hp-stats { flex-wrap: wrap; }
+  .hp-stat-card { min-width: 48%; border-right: none; border-bottom: 1px solid var(--green-pale); }
+  .hp-section { padding: 56px 20px; }
+  .hp-benefits-section { padding: 56px 20px; }
+  .hp-cta-banner { padding: 50px 20px; }
+  .hp-footer { flex-direction: column; gap: 6px; text-align: center; }
+}
